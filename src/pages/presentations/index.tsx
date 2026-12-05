@@ -68,10 +68,10 @@ const presentations = [
 ];
 
 interface PresentationRowProps {
-  link;
-  subtitle;
-  thumbnail;
-  title;
+  link: string;
+  subtitle: string;
+  thumbnail: string;
+  title: string;
 }
 
 const PresentationRow = ({
