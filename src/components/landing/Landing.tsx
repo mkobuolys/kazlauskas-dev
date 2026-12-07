@@ -4,6 +4,7 @@ import clsx from "clsx";
 import {
   type CSSProperties,
   type ReactNode,
+  memo,
   useCallback,
   useEffect,
   useRef,
@@ -478,6 +479,223 @@ function Stat({ value, label, small }: { value: string; label: string; small?: b
   );
 }
 
+const HeroBody = memo(function HeroBody() {
+  return (
+    <>
+      <div className="kzl-badge">
+        <span className="kzl-badge-dot" />
+        Mobile Tech Lead · GDE · Kaunas, LT
+      </div>
+      <h1 className="kzl-h1">
+        Labas!
+        <br />
+        I'm{" "}
+        <span className="kz-visually-hidden">Mangirdas.</span>
+        <span className="kzl-wob" aria-hidden="true">
+          {"Mangirdas.".split("").map((c, i) => (
+            <span key={i}>{c}</span>
+          ))}
+        </span>
+      </h1>
+      <p className="kzl-gloss">// "labas" [LAH-bus]: Lithuanian for "hi"</p>
+      <p className="kzl-intro hide-m">
+        I'm a mobile tech lead at Billo and a Google Developer Expert for
+        Flutter &amp; Dart. When I'm not shipping apps, I'm probably out on a
+        disc golf course. Grab a disc.
+      </p>
+    </>
+  );
+});
+
+const PlayerCard = memo(function PlayerCard() {
+  return (
+    <div className="kzl-player">
+      <div className="kzl-player-top">
+        <span>PLAYER CARD · 2026</span>
+        <span className="kzl-player-gde">GDE</span>
+      </div>
+      <img src="/img/mk_avatar.png" alt="Mangirdas Kazlauskas" className="kzl-player-img" />
+      <div className="kzl-player-name">Mangirdas Kazlauskas</div>
+      <div className="kzl-player-role">Mobile Tech Lead @ Billo</div>
+      <div className="kzl-player-stats">
+        <Stat small value="50+" label="talks" />
+        <Stat small value={ARTICLE_COUNT} label="articles" />
+        <Stat small value="3k+" label="GitHub stars" />
+      </div>
+    </div>
+  );
+});
+
+const AboutBody = memo(function AboutBody() {
+  return (
+    <>
+      <div className="pcol" style={{ flex: "1 1 300px" }}>
+        <h2 className="kzl-h2">About me.</h2>
+        <p className="ptxt kzl-p">
+          At Billo, I lead the mobile app of our marketplace, but I'm a
+          full-stack engineer at heart and work across the whole product, web
+          included. I'm a Google Developer Expert for Flutter &amp; Dart and I
+          run the Flutter Vilnius community.
+        </p>
+      </div>
+      <div className="pcol" style={{ flex: "1 1 380px" }}>
+        <div className="stats3">
+          <Stat value="50+" label="public talks" />
+          <Stat value={ARTICLE_COUNT} label="articles written" />
+          <Stat value="3k+" label="GitHub stars" />
+        </div>
+        <p className="ptxt kzl-p kzl-mut hide-m" style={{ fontSize: 15, marginTop: 14 }}>
+          I love explaining how things work, on stage and in writing.
+        </p>
+      </div>
+    </>
+  );
+});
+
+const TalksBody = memo(function TalksBody() {
+  return (
+    <>
+      <div className="pcol" style={{ flex: "1 1 300px" }}>
+        <h2 className="kzl-h2">On stage.</h2>
+        <p className="ptxt kzl-p kzl-mut">
+          50+ public talks at conferences and meetups, including Fluttercon,
+          Appdevcon and Build Stuff.
+        </p>
+        <Link to="/presentations/" className="kzl-more hide-m">
+          All talks &amp; slides →
+        </Link>
+      </div>
+      <div className="pcol" style={{ flex: "1 1 380px" }}>
+        {TALKS.map((t, i) => (
+          <a key={t.to} href={t.to} className="kzl-talk">
+            <span className="kzl-talk-n">0{i + 1}</span>
+            <span>
+              <span className="kzl-talk-t">{t.title}</span>
+              <span className="kzl-talk-d hide-m">{t.dek}</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </>
+  );
+});
+
+const WritingBody = memo(function WritingBody() {
+  return (
+    <>
+      <div className="pcol" style={{ flex: "1 1 280px" }}>
+        <h2 className="kzl-h2">Written down.</h2>
+        <p className="ptxt kzl-p kzl-mut">
+          {ARTICLE_COUNT} articles, from a 23-part design patterns series to generative
+          AI.
+        </p>
+        <Link to="/blog/" className="kzl-more">
+          Read the blog →
+        </Link>
+      </div>
+      <div className="pcol cards3" style={{ flex: "2 1 460px" }}>
+        {POSTS.map((p) => (
+          <Link key={p.to} to={p.to} className="kzl-mini lift">
+            {p.img && (
+              <img className="cimg" src={p.img} alt="" loading="lazy" style={{ aspectRatio: "16 / 9" }} />
+            )}
+            <div className="kzl-mini-body">
+              <div className="kzl-mini-meta">{p.meta}</div>
+              <div className="kzl-mini-title">{p.title}</div>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </>
+  );
+});
+
+const CodeBody = memo(function CodeBody() {
+  return (
+    <>
+      <div className="pcol" style={{ flex: "1 1 280px" }}>
+        <h2 className="kzl-h2">Built in public.</h2>
+        <p className="ptxt kzl-p kzl-mut">
+          3k+ GitHub stars across my open-source projects.
+        </p>
+        <a href={GITHUB} className="kzl-more" target="_blank" rel="noopener noreferrer">
+          github.com/mkobuolys →
+        </a>
+      </div>
+      <div className="pcol cards3" style={{ flex: "2 1 460px" }}>
+        {PROJECTS.map((p) => (
+          <a
+            key={p.name}
+            href={p.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="kzl-mini lift"
+          >
+            <img className="cimg" src={p.img} alt="" loading="lazy" style={{ aspectRatio: "16 / 10" }} />
+            <div className="kzl-mini-body">
+              <div className="kzl-mini-name">{p.name}</div>
+              <div className="kzl-mini-dek">{p.dek}</div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </>
+  );
+});
+
+const ContactBody = memo(function ContactBody() {
+  return (
+    <>
+      <div className="kzl-score">
+        <span>HOLE 1</span>
+        <span>PAR 5</span>
+        <span>THROWS 5</span>
+        <span className="kzl-score-e">E</span>
+      </div>
+      <h2 className="kzl-par">Let's be on PAR.</h2>
+      <p className="ptxt kzl-p kzl-mut" style={{ maxWidth: 560 }}>
+        Talk invites, mentoring, a tricky technical question, or a round in
+        Kaunas. I'll bring the discs.
+      </p>
+      <a href={`mailto:${EMAIL}`} className="kzl-email">
+        {EMAIL}
+      </a>
+      <div className="kzl-socials">
+        {SOCIAL_LINKS.map((s) => (
+          <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="lift">
+            {s.label}
+          </a>
+        ))}
+      </div>
+    </>
+  );
+});
+
+const NO_SCRIPT = `
+.kzl--pending .kzl-track { height: auto !important; }
+.kzl--pending .kzl-frame {
+  position: relative; height: auto !important; overflow: visible;
+  display: flex; flex-direction: column; gap: 24px;
+  max-width: 1100px; margin: 0 auto; padding: 96px 20px 48px;
+}
+.kzl--pending .kzl-strip, .kzl--pending .kzl-card, .kzl--pending .kzl-hint,
+.kzl--pending .kzl-captee, .kzl--pending .kzl-chains, .kzl--pending .kzl-hud,
+.kzl--pending .kzl-bar { display: none !important; }
+.kzl--pending .kzl-cap {
+  position: static !important; width: auto !important;
+  opacity: 1 !important; transform: none !important; pointer-events: auto !important;
+}
+`;
+
+function visibility(isStatic: boolean, style: CSSProperties) {
+  if (!isStatic || Number(style.opacity ?? 1) >= 0.5) return { style };
+  return {
+    style: { ...style, visibility: "hidden" as const },
+    inert: true,
+    "aria-hidden": true as const,
+  };
+}
+
 function Story({
   f,
   isStatic,
@@ -492,46 +710,12 @@ function Story({
   const pid = (key: string) => (isStatic ? undefined : key);
   return (
     <>
-      <div className="kzl-cap kzl-hero" style={f.hero}>
-        <div className="kzl-badge">
-          <span className="kzl-badge-dot" />
-          Mobile Tech Lead · GDE · Kaunas, LT
-        </div>
-        <h1 className="kzl-h1">
-          Labas!
-          <br />
-          I'm{" "}
-          <span className="kzl-wob" aria-label="Mangirdas.">
-            {"Mangirdas.".split("").map((c, i) => (
-              <span key={i} aria-hidden="true">
-                {c}
-              </span>
-            ))}
-          </span>
-        </h1>
-        <p className="kzl-gloss">// "labas" [LAH-bus]: Lithuanian for "hi"</p>
-        <p className="kzl-intro hide-m">
-          I'm a mobile tech lead at Billo and a Google Developer Expert for
-          Flutter &amp; Dart. When I'm not shipping apps, I'm probably out on a
-          disc golf course. Grab a disc.
-        </p>
+      <div className="kzl-cap kzl-hero" {...visibility(isStatic, f.hero)}>
+        <HeroBody />
       </div>
 
-      <div className="kzl-cap" style={f.card} aria-hidden={!f.wide}>
-        <div className="kzl-player">
-          <div className="kzl-player-top">
-            <span>PLAYER CARD · 2026</span>
-            <span className="kzl-player-gde">GDE</span>
-          </div>
-          <img src="/img/mk_avatar.png" alt="Mangirdas Kazlauskas" className="kzl-player-img" />
-          <div className="kzl-player-name">Mangirdas Kazlauskas</div>
-          <div className="kzl-player-role">Mobile Tech Lead @ Billo</div>
-          <div className="kzl-player-stats">
-            <Stat small value="50+" label="talks" />
-            <Stat small value={ARTICLE_COUNT} label="articles" />
-            <Stat small value="3k+" label="GitHub stars" />
-          </div>
-        </div>
+      <div className="kzl-cap kzl-card" {...visibility(isStatic, f.card)}>
+        <PlayerCard />
       </div>
 
       <div className="kzl-cap kzl-hint" style={f.hint} aria-hidden="true">
@@ -550,125 +734,40 @@ function Story({
         id={pid("about")}
         aria-label="About"
         className="kzl-cap kzl-panel"
-        style={f.panels[0]}
+        {...visibility(isStatic, f.panels[0])}
         onFocus={() => onPanelFocus(0)}
       >
-        <div className="pcol" style={{ flex: "1 1 300px" }}>
-          <h2 className="kzl-h2">About me.</h2>
-          <p className="ptxt kzl-p">
-            At Billo, I lead the mobile app of our marketplace, but I'm a
-            full-stack engineer at heart and work across the whole product, web
-            included. I'm a Google Developer Expert for Flutter &amp; Dart and I
-            run the Flutter Vilnius community.
-          </p>
-        </div>
-        <div className="pcol" style={{ flex: "1 1 380px" }}>
-          <div className="stats3">
-            <Stat value="50+" label="public talks" />
-            <Stat value={ARTICLE_COUNT} label="articles written" />
-            <Stat value="3k+" label="GitHub stars" />
-          </div>
-          <p className="ptxt kzl-p kzl-mut hide-m" style={{ fontSize: 15, marginTop: 14 }}>
-            I love explaining how things work, on stage and in writing.
-          </p>
-        </div>
+        <AboutBody />
       </section>
 
       <section
         id={pid("talks")}
         aria-label="Talks"
         className="kzl-cap kzl-panel"
-        style={f.panels[1]}
+        {...visibility(isStatic, f.panels[1])}
         onFocus={() => onPanelFocus(1)}
       >
-        <div className="pcol" style={{ flex: "1 1 300px" }}>
-          <h2 className="kzl-h2">On stage.</h2>
-          <p className="ptxt kzl-p kzl-mut">
-            50+ public talks at conferences and meetups, including Fluttercon,
-            Appdevcon and Build Stuff.
-          </p>
-          <Link to="/presentations/" className="kzl-more">
-            All talks &amp; slides →
-          </Link>
-        </div>
-        <div className="pcol" style={{ flex: "1 1 380px" }}>
-          {TALKS.map((t, i) => (
-            <a key={t.to} href={t.to} className="kzl-talk">
-              <span className="kzl-talk-n">0{i + 1}</span>
-              <span>
-                <span className="kzl-talk-t">{t.title}</span>
-                <span className="kzl-talk-d hide-m">{t.dek}</span>
-              </span>
-            </a>
-          ))}
-        </div>
+        <TalksBody />
       </section>
 
       <section
         id={pid("writing")}
         aria-label="Writing"
         className="kzl-cap kzl-panel"
-        style={f.panels[2]}
+        {...visibility(isStatic, f.panels[2])}
         onFocus={() => onPanelFocus(2)}
       >
-        <div className="pcol" style={{ flex: "1 1 280px" }}>
-          <h2 className="kzl-h2">Written down.</h2>
-          <p className="ptxt kzl-p kzl-mut">
-            {ARTICLE_COUNT} articles, from a 23-part design patterns series to generative
-            AI.
-          </p>
-          <Link to="/blog/" className="kzl-more">
-            Read the blog →
-          </Link>
-        </div>
-        <div className="pcol cards3" style={{ flex: "2 1 460px" }}>
-          {POSTS.map((p) => (
-            <Link key={p.to} to={p.to} className="kzl-mini lift">
-              {p.img && (
-                <img className="cimg" src={p.img} alt="" loading="lazy" style={{ aspectRatio: "16 / 9" }} />
-              )}
-              <div className="kzl-mini-body">
-                <div className="kzl-mini-meta">{p.meta}</div>
-                <div className="kzl-mini-title">{p.title}</div>
-              </div>
-            </Link>
-          ))}
-        </div>
+        <WritingBody />
       </section>
 
       <section
         id={pid("code")}
         aria-label="Code"
         className="kzl-cap kzl-panel"
-        style={f.panels[3]}
+        {...visibility(isStatic, f.panels[3])}
         onFocus={() => onPanelFocus(3)}
       >
-        <div className="pcol" style={{ flex: "1 1 280px" }}>
-          <h2 className="kzl-h2">Built in public.</h2>
-          <p className="ptxt kzl-p kzl-mut">
-            3k+ GitHub stars across my open-source projects.
-          </p>
-          <a href={GITHUB} className="kzl-more" target="_blank" rel="noopener noreferrer">
-            github.com/mkobuolys →
-          </a>
-        </div>
-        <div className="pcol cards3" style={{ flex: "2 1 460px" }}>
-          {PROJECTS.map((p) => (
-            <a
-              key={p.name}
-              href={p.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="kzl-mini lift"
-            >
-              <img className="cimg" src={p.img} alt="" loading="lazy" style={{ aspectRatio: "16 / 10" }} />
-              <div className="kzl-mini-body">
-                <div className="kzl-mini-name">{p.name}</div>
-                <div className="kzl-mini-dek">{p.dek}</div>
-              </div>
-            </a>
-          ))}
-        </div>
+        <CodeBody />
       </section>
 
       <div className="kzl-cap kzl-chains" style={f.capChains} aria-hidden="true">
@@ -679,30 +778,10 @@ function Story({
         id={pid("contact")}
         aria-label="Contact"
         className="kzl-cap kzl-contact"
-        style={f.contact}
+        {...visibility(isStatic, f.contact)}
         onFocus={() => onPanelFocus(4)}
       >
-        <div className="kzl-score">
-          <span>HOLE 1</span>
-          <span>PAR 5</span>
-          <span>THROWS 5</span>
-          <span className="kzl-score-e">E</span>
-        </div>
-        <h2 className="kzl-par">Let's be on PAR.</h2>
-        <p className="ptxt kzl-p kzl-mut" style={{ maxWidth: 560 }}>
-          Talk invites, mentoring, a tricky technical question, or a round in
-          Kaunas. I'll bring the discs.
-        </p>
-        <a href={`mailto:${EMAIL}`} className="kzl-email">
-          {EMAIL}
-        </a>
-        <div className="kzl-socials">
-          {SOCIAL_LINKS.map((s) => (
-            <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="lift">
-              {s.label}
-            </a>
-          ))}
-        </div>
+        <ContactBody />
       </section>
 
       <div className="kzl-cap kzl-hud" style={f.hud} aria-hidden="true">
@@ -722,6 +801,7 @@ export default function Landing(): ReactNode {
   const [mode, setMode] = useState<Mode>("scroll");
   const [size, setSize] = useState({ W: 1440, H: 820 });
   const [u, setU] = useState(0);
+  const [ready, setReady] = useState(false);
   const state = useRef({ mode, H: size.H });
   state.current = { mode, H: size.H };
 
@@ -731,8 +811,10 @@ export default function Landing(): ReactNode {
     const next: Mode = vh > 1300 || reduce ? "static" : "scroll";
     const W = Math.round(track.current?.getBoundingClientRect().width || window.innerWidth) || 1440;
     const H = next === "scroll" ? Math.max(560, vh) : 820;
+    const toolbarOnly = (s: { W: number; H: number }) =>
+      next === "scroll" && state.current.mode === "scroll" && Math.abs(s.H - H) < 150;
     setMode(next);
-    setSize((s) => (s.W === W && s.H === H ? s : { W, H }));
+    setSize((s) => (s.W === W && (s.H === H || toolbarOnly(s)) ? s : { W, H }));
   }, []);
 
   const tick = useCallback(() => {
@@ -777,6 +859,7 @@ export default function Landing(): ReactNode {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     mq.addEventListener("change", measure);
     measure();
+    setReady(true);
     fromHash();
     return () => {
       cancelAnimationFrame(raf);
@@ -800,11 +883,16 @@ export default function Landing(): ReactNode {
     window.dispatchEvent(new CustomEvent(ACTIVE_EVENT, { detail: active }));
   }, [active]);
 
+  const liveFrame = useRef(live);
+  liveFrame.current = live;
   const onPanelFocus = useCallback(
     (i: number) => {
-      if (state.current.mode === "scroll" && active !== i) jump(i, "auto");
+      const f = liveFrame.current;
+      if (!f) return;
+      const style = i < 4 ? f.panels[i] : f.contact;
+      if (Number(style.opacity ?? 1) < 0.5) jump(i, "auto");
     },
-    [active, jump],
+    [jump],
   );
 
   const frames = live
@@ -816,7 +904,10 @@ export default function Landing(): ReactNode {
       }));
 
   return (
-    <div className="kzl">
+    <div className={clsx("kzl", !ready && "kzl--pending")}>
+      <noscript>
+        <style>{NO_SCRIPT}</style>
+      </noscript>
       <section
         ref={track}
         className="kzl-track"

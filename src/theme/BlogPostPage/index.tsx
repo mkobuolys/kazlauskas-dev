@@ -146,7 +146,7 @@ function PostPageContent({ children }: { children: ReactNode }) {
   const tocProps = {
     toc,
     minHeadingLevel: frontMatter.toc_min_heading_level,
-    maxHeadingLevel: frontMatter.toc_max_heading_level,
+    maxHeadingLevel: frontMatter.toc_max_heading_level ?? 2,
     linkClassName: TOC_LINK,
     linkActiveClassName: TOC_ACTIVE,
   };
@@ -163,109 +163,111 @@ function PostPageContent({ children }: { children: ReactNode }) {
     <Layout>
       <ReadingProgress target={body} />
       <main className={styles.page}>
-        <ContentVisibility metadata={metadata} />
-        <header className={styles.head}>
-          <div className={styles.crumbs}>
-            <Link to="/blog/" className={styles.back}>
-              ← All articles
-            </Link>
-            {tags.length > 0 && <span className={styles.sep}>/</span>}
-            {tags.map((t) => (
-              <Link key={t.permalink} to={t.permalink} className={styles.tag}>
-                {t.label}
+        <article>
+          <ContentVisibility metadata={metadata} />
+          <header className={styles.head}>
+            <div className={styles.crumbs}>
+              <Link to="/blog/" className={styles.back}>
+                ← All articles
               </Link>
-            ))}
-          </div>
-          <h1 className={styles.title}>{title}</h1>
-          {description && <p className={styles.dek}>{description}</p>}
-          <div className={styles.byline}>
-            <div className={styles.author}>
-              <img
-                src={author?.imageURL ?? "/img/mk_avatar.png"}
-                alt=""
-                className={styles.avatar}
-                width={48}
-                height={48}
-              />
-              <div>
-                <div className={styles.authorName}>{author?.name ?? "Mangirdas Kazlauskas"}</div>
-                <div className={styles.meta}>
-                  <time dateTime={date}>{formatDate(date)}</time>
-                  {read && ` · ${read} read`}
-                </div>
-              </div>
+              {tags.length > 0 && <span className={styles.sep}>/</span>}
+              {tags.map((t) => (
+                <Link key={t.permalink} to={t.permalink} className={styles.tag}>
+                  {t.label}
+                </Link>
+              ))}
             </div>
-            <Share url={url} title={title} />
-          </div>
-        </header>
-
-        {image && (
-          <div className={styles.heroWrap}>
-            <img src={image} alt="" className={styles.hero} />
-          </div>
-        )}
-
-        <div className={styles.bodyRow}>
-          <div
-            ref={body}
-            className={clsx(
-              styles.body,
-              description && styles.hideDek,
-              image && styles.hideHeaderImage,
-            )}
-          >
-            {showToc && (
-              <details className={styles.tocMobile}>
-                <summary>On this page</summary>
-                <TOCItems
-                  toc={toc}
-                  minHeadingLevel={tocProps.minHeadingLevel}
-                  maxHeadingLevel={tocProps.maxHeadingLevel}
-                  linkClassName="table-of-contents__link"
+            <h1 className={styles.title}>{title}</h1>
+            {description && <p className={styles.dek}>{description}</p>}
+            <div className={styles.byline}>
+              <div className={styles.author}>
+                <img
+                  src={author?.imageURL ?? "/img/mk_avatar.png"}
+                  alt=""
+                  className={styles.avatar}
+                  width={48}
+                  height={48}
                 />
-              </details>
-            )}
-            <BlogPostItemContent>{children}</BlogPostItemContent>
-            <div className={styles.postMeta}>
-              {lastUpdatedAt && (
-                <span>
-                  Last updated <time dateTime={new Date(lastUpdatedAt).toISOString()}>{formatDate(new Date(lastUpdatedAt))}</time>
-                </span>
-              )}
-              {editUrl && (
-                <a href={editUrl} target="_blank" rel="noopener noreferrer">
-                  Edit this page on GitHub ↗
-                </a>
-              )}
-            </div>
-            <div className={styles.authorCard}>
-              <img src="/img/mk_avatar.png" alt="" className={styles.authorCardImg} width={72} height={72} />
-              <div className={styles.authorCardText}>
-                <div className={styles.authorCardName}>Written by Mangirdas Kazlauskas</div>
-                <div className={styles.mut}>
-                  Mobile Tech Lead @ Billo, Google Developer Expert, explainer of things, thrower of discs.
+                <div>
+                  <div className={styles.authorName}>{author?.name ?? "Mangirdas Kazlauskas"}</div>
+                  <div className={styles.meta}>
+                    <time dateTime={date}>{formatDate(date)}</time>
+                    {read && ` · ${read} read`}
+                  </div>
                 </div>
               </div>
-              <Link to="/#about" className={styles.pill}>
-                More about me
-              </Link>
+              <Share url={url} title={title} />
             </div>
-          </div>
-          {showToc && (
-            <aside className={styles.aside}>
-              <div className={styles.asideSticky}>
-                <div className={styles.tocLabel}>On this page</div>
-                <nav aria-label="Table of contents" className={styles.toc}>
-                  <TOCItems {...tocProps} />
-                </nav>
-                <a href="#subscribe" className={styles.asideBox}>
-                  <span className={styles.asideBoxTitle}>Don't miss the next one</span>
-                  <span className={styles.asideBoxText}>New articles in your inbox. Subscribe →</span>
-                </a>
-              </div>
-            </aside>
+          </header>
+
+          {image && (
+            <div className={styles.heroWrap}>
+              <img src={image} alt="" className={styles.hero} />
+            </div>
           )}
-        </div>
+
+          <div className={styles.bodyRow}>
+            <div
+              ref={body}
+              className={clsx(
+                styles.body,
+                description && styles.hideDek,
+                image && styles.hideHeaderImage,
+              )}
+            >
+              {showToc && (
+                <details className={styles.tocMobile}>
+                  <summary>On this page</summary>
+                  <TOCItems
+                    toc={toc}
+                    minHeadingLevel={tocProps.minHeadingLevel}
+                    maxHeadingLevel={tocProps.maxHeadingLevel}
+                    linkClassName="table-of-contents__link"
+                  />
+                </details>
+              )}
+              <BlogPostItemContent>{children}</BlogPostItemContent>
+              <div className={styles.postMeta}>
+                {lastUpdatedAt && (
+                  <span>
+                    Last updated <time dateTime={new Date(lastUpdatedAt).toISOString()}>{formatDate(new Date(lastUpdatedAt))}</time>
+                  </span>
+                )}
+                {editUrl && (
+                  <a href={editUrl} target="_blank" rel="noopener noreferrer">
+                    Edit this page on GitHub ↗
+                  </a>
+                )}
+              </div>
+              <div className={styles.authorCard}>
+                <img src="/img/mk_avatar.png" alt="" className={styles.authorCardImg} width={72} height={72} />
+                <div className={styles.authorCardText}>
+                  <div className={styles.authorCardName}>Written by Mangirdas Kazlauskas</div>
+                  <div className={styles.mut}>
+                    Mobile Tech Lead @ Billo, Google Developer Expert, explainer of things, thrower of discs.
+                  </div>
+                </div>
+                <Link to="/#about" className={styles.pill}>
+                  More about me
+                </Link>
+              </div>
+            </div>
+            {showToc && (
+              <aside className={styles.aside}>
+                <div className={styles.asideSticky}>
+                  <div className={styles.tocLabel}>On this page</div>
+                  <nav aria-label="Table of contents" className={styles.toc}>
+                    <TOCItems {...tocProps} />
+                  </nav>
+                  <a href="#subscribe" className={styles.asideBox}>
+                    <span className={styles.asideBoxTitle}>Don't miss the next one</span>
+                    <span className={styles.asideBoxText}>New articles in your inbox. Subscribe →</span>
+                  </a>
+                </div>
+              </aside>
+            )}
+          </div>
+        </article>
 
         <section id="subscribe" className={styles.wide}>
           <div className={styles.cta}>
@@ -282,16 +284,16 @@ function PostPageContent({ children }: { children: ReactNode }) {
         <section className={styles.wide}>
           {(prevItem || nextItem) && (
             <nav aria-label="Blog post page navigation" className={styles.pager}>
-              {prevItem && (
-                <Link to={prevItem.permalink} className={styles.pagerCard}>
-                  <span className={styles.pagerLabel}>← Newer</span>
-                  <span className={styles.pagerTitle}>{prevItem.title}</span>
+              {nextItem && (
+                <Link to={nextItem.permalink} className={styles.pagerCard}>
+                  <span className={styles.pagerLabel}>← Previous</span>
+                  <span className={styles.pagerTitle}>{nextItem.title}</span>
                 </Link>
               )}
-              {nextItem && (
-                <Link to={nextItem.permalink} className={clsx(styles.pagerCard, styles.pagerNext)}>
-                  <span className={styles.pagerLabel}>Older →</span>
-                  <span className={styles.pagerTitle}>{nextItem.title}</span>
+              {prevItem && (
+                <Link to={prevItem.permalink} className={clsx(styles.pagerCard, styles.pagerNext)}>
+                  <span className={styles.pagerLabel}>Next →</span>
+                  <span className={styles.pagerTitle}>{prevItem.title}</span>
                 </Link>
               )}
             </nav>

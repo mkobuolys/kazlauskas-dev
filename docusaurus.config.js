@@ -2,7 +2,7 @@
 // Note: type annotations allow type checking and IDEs autocompletion
 
 const codeTheme = {
-  plain: { color: "#E6E9E3", backgroundColor: "#0F0F1A" },
+  plain: { color: "#E6E9E3", backgroundColor: "var(--kz-code)" },
   styles: [
     {
       types: ["comment", "prolog", "doctype", "cdata"],
@@ -135,6 +135,7 @@ const config = {
   onBrokenLinks: "throw",
   onDuplicateRoutes: "throw",
   favicon: "img/favicon.ico",
+  customFields: { buildYear: new Date().getFullYear() },
   i18n: {
     defaultLocale: "en",
     locales: ["en"],

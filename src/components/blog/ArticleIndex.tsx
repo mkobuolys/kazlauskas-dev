@@ -29,7 +29,6 @@ export default function ArticleIndex({
   sidebar,
   metadata,
   totalCount,
-  shownOffset = 0,
 }: {
   title: ReactNode;
   activeFilter: string;
@@ -37,7 +36,6 @@ export default function ArticleIndex({
   sidebar: BlogSidebar;
   metadata: BlogPaginatedMetadata;
   totalCount: number;
-  shownOffset?: number;
 }): ReactNode {
   const [query, setQuery] = useState("");
   const q = query.trim().toLowerCase();
@@ -50,7 +48,7 @@ export default function ArticleIndex({
   );
   const { page, postsPerPage } = metadata;
   const from = (page - 1) * postsPerPage + 1;
-  const to = Math.min(totalCount, from - 1 + items.length + shownOffset);
+  const to = Math.min(totalCount, from - 1 + items.length);
 
   return (
     <section className={clsx("kz-container", styles.index)} aria-labelledby="all-articles">

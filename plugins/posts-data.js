@@ -20,10 +20,13 @@ module.exports = function postsDataPlugin(context) {
         let imageExpr = "undefined";
         if (typeof image === "string" && /^https?:\/\//.test(image)) {
           imageExpr = JSON.stringify(image);
+        } else if (typeof image === "string" && image.startsWith("/")) {
+          imageExpr = JSON.stringify(path.posix.join(context.baseUrl, image));
         } else if (typeof image === "string") {
-          imports.push(
-            `import image${i} from ${JSON.stringify(path.posix.join(path.posix.dirname(metadata.source), image))};`,
-          );
+          const request = image.startsWith("@site/")
+            ? image
+            : path.posix.join(path.posix.dirname(metadata.source), image);
+          imports.push(`import image${i} from ${JSON.stringify(request)};`);
           imageExpr = `image${i}`;
         }
         const data = {

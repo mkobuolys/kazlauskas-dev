@@ -1,0 +1,61 @@
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 51px;
+  padding: 8px 12px 8px 18px;
+  background: var(--kz-code);
+  border-bottom: 1px solid #262a33;
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+}
+
+.label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--kz-mono);
+  font-size: 13px;
+  color: #9aa39c;
+}
+
+.copy {
+  flex: none;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid #3a3e47;
+  background: transparent;
+  color: #e6e9e3;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.copy:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.copy:focus-visible {
+  outline: 2px solid var(--kz-acc);
+  outline-offset: 2px;
+}
+
+.content {
+  position: relative;
+  direction: ltr;
+  border-radius: inherit;
+}
+
+.content pre {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.wrapButton {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}

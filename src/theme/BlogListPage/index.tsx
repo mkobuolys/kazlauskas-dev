@@ -194,7 +194,6 @@ function BlogListPageContent(props: Props): ReactNode {
           title="All articles"
           activeFilter="/blog/"
           items={isFirstPage ? rest : items}
-          shownOffset={isFirstPage && first ? 1 : 0}
           sidebar={sidebar}
           metadata={metadata}
           totalCount={metadata.totalCount}

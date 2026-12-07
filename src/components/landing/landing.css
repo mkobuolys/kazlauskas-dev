@@ -651,6 +651,9 @@
   font-family: var(--kz-mono);
   font-weight: 500;
   font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .kzl-mini-dek {
@@ -671,6 +674,10 @@
 
 .kzl-contact {
   z-index: 10;
+}
+
+.kzl-contact .kzl-p {
+  font-size: 17px;
 }
 
 .kzl-score {
@@ -792,6 +799,18 @@
   }
   .kzl .pcol {
     flex-basis: 100% !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .kzl--pending .kzl-hero {
+    left: 20px !important;
+    right: 20px !important;
+    top: 84px !important;
+    width: auto !important;
+  }
+  .kzl--pending .kzl-card {
+    display: none;
   }
 }
 

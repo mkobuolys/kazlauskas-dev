@@ -74,7 +74,7 @@ export default function Navbar(): ReactNode {
           <span className={clsx(styles.full, styles.tld)}>.dev</span>
         </Link>
         <div className={styles.right}>
-          <ul className={styles.items}>
+          <ul className={clsx(styles.items, isHome && styles.dim)}>
             {SECTIONS.map((s, i) => (
               <li key={s.key}>
                 {isHome ? (
