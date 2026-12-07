@@ -2,8 +2,9 @@ import clsx from "clsx";
 
 import Head from "@docusaurus/Head";
 import Link from "@docusaurus/Link";
-import Heading from "@theme/Heading";
 import Layout from "@theme/Layout";
+
+import { EMAIL } from "@site/src/data/site";
 
 import styles from "./styles.module.css";
 
@@ -67,46 +68,46 @@ const presentations = [
   },
 ];
 
-interface PresentationRowProps {
+interface PresentationCardProps {
+  index: number;
   link: string;
   subtitle: string;
   thumbnail: string;
   title: string;
 }
 
-const PresentationRow = ({
+const PresentationCard = ({
+  index,
   link,
   subtitle,
   thumbnail,
   title,
-}: PresentationRowProps) => {
+}: PresentationCardProps) => {
+  const external = link.startsWith("http");
   return (
-    <div className={clsx("row", styles["presentation-row"])}>
-      <div className={clsx("col", "col--4", styles["presentation-row__thumb"])}>
-        <img
-          className={styles["presentation-row__img"]}
-          src={thumbnail}
-          alt={title}
-        />
+    <article className={clsx(styles.card, index === 0 && styles.cardLatest)}>
+      <img className={styles.thumb} src={thumbnail} alt="" loading="lazy" />
+      <div className={styles.body}>
+        <div className={styles.meta}>
+          <span className={styles.num}>{String(index + 1).padStart(2, "0")}</span>
+          {index === 0 && <span className={styles.latest}>Latest</span>}
+        </div>
+        <h2 className={styles.title}>
+          <Link
+            to={link}
+            className={styles.link}
+            target="_blank"
+            rel={external ? "noopener noreferrer" : undefined}
+          >
+            {title}
+          </Link>
+        </h2>
+        <p className={styles.subtitle}>{subtitle}</p>
+        <span className={styles.cta} aria-hidden="true">
+          {external ? "Code on GitHub ↗" : "View slides ↗"}
+        </span>
       </div>
-      <div
-        className={clsx("col", "col--8", styles["presentation-row__content"])}
-      >
-        <Heading as="h3" className={styles["presentation-row__title"]}>
-          {title}
-        </Heading>
-        <Heading as="h4" className={styles["presentation-row__subtitle"]}>
-          {subtitle}
-        </Heading>
-        <Link
-          to={link}
-          className="button button--primary margin-top--md"
-          target="_blank"
-        >
-          View slides
-        </Link>
-      </div>
-    </div>
+    </article>
   );
 };
 
@@ -120,18 +121,48 @@ export default function Presentations() {
       <Head>
         <meta property="og:type" content="website" />
       </Head>
-      <main>
-        <div className="container margin-vert--lg">
-          <h1 className={styles["presentation-page__title"]}>
-            Presentations & Conference Talks
+      <main className={styles.page}>
+        <header className={clsx("kz-container", styles.hero)}>
+          <div className={styles.eyebrow}>On stage · 50+ talks</div>
+          <h1 className={styles.h1}>
+            Talks &amp; <span className={styles.hl}>slides</span>.
           </h1>
+          <p className={styles.dek}>
+            Conference talks and meetup sessions on Flutter, Dart, Firebase and
+            shipping apps without the stress. Most decks are built with Flutter,
+            so they run right in your browser.
+          </p>
+        </header>
+        <section className={clsx("kz-container", styles.grid)} aria-label="Presentations">
           {presentations.map((presentation, index) => (
-            <PresentationRow
-              key={`presentation-row-${index}`}
+            <PresentationCard
+              key={presentation.link}
+              index={index}
               {...presentation}
             />
           ))}
-        </div>
+        </section>
+        <section className="kz-container">
+          <div className={styles.invite}>
+            <div className={styles.inviteText}>
+              <h2 className={styles.inviteTitle}>Need a speaker for your event?</h2>
+              <p>Conferences, meetups, workshops or a podcast. Let's talk.</p>
+            </div>
+            <div className={styles.inviteActions}>
+              <a href={`mailto:${EMAIL}`} className={styles.invitePrimary}>
+                Email me
+              </a>
+              <a
+                href="https://sessionize.com/mangirdas-kazlauskas"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.inviteSecondary}
+              >
+                Sessionize profile ↗
+              </a>
+            </div>
+          </div>
+        </section>
       </main>
     </Layout>
   );

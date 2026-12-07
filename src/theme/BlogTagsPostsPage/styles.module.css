@@ -1,0 +1,45 @@
+.head {
+  padding-top: 64px;
+}
+
+.head + section {
+  padding-top: 36px;
+}
+
+.eyebrow {
+  font-family: var(--kz-display);
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--kz-mut);
+}
+
+.eyebrow a {
+  color: var(--kz-hi);
+}
+
+.title {
+  font-family: var(--kz-display);
+  font-weight: 700;
+  font-size: clamp(32px, 5vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 14px 0 0;
+}
+
+.hash {
+  color: var(--kz-hi);
+  margin-right: 4px;
+}
+
+.dek {
+  font-size: clamp(17px, 1.8vw, 20px);
+  color: var(--kz-mut);
+  margin: 16px 0 0;
+  max-width: 620px;
+}
+
+.spacer {
+  height: 88px;
+}

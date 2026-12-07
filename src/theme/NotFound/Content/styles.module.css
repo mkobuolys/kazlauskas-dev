@@ -1,0 +1,108 @@
+.page {
+  padding-top: 72px;
+  padding-bottom: 120px;
+  max-width: 760px;
+  text-align: center;
+}
+
+.sign {
+  width: 180px;
+  overflow: visible;
+}
+
+.post {
+  fill: #8d8ea6;
+  stroke: var(--kz-ink);
+  stroke-width: 2.5;
+}
+
+.board {
+  fill: var(--kz-card);
+  stroke: var(--kz-ink);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.shadow,
+.code {
+  font-family: var(--kz-display);
+  font-weight: 700;
+  font-size: 28px;
+}
+
+.shadow {
+  fill: rgba(0, 0, 0, 0.15);
+}
+
+.code {
+  fill: #e5533a;
+}
+
+.small {
+  font-family: var(--kz-mono);
+  font-size: 9.5px;
+  fill: var(--kz-ink);
+}
+
+.eyebrow {
+  margin-top: 28px;
+  font-family: var(--kz-mono);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--kz-hi);
+}
+
+.title {
+  font-family: var(--kz-display);
+  font-weight: 700;
+  font-size: clamp(30px, 5vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin: 14px 0 0;
+}
+
+.dek {
+  font-size: clamp(17px, 1.8vw, 20px);
+  color: var(--kz-mut);
+  margin: 18px auto 0;
+  max-width: 540px;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.primary,
+.primary:hover,
+.secondary,
+.secondary:hover {
+  display: inline-flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.primary,
+.primary:hover {
+  background: var(--kz-ink);
+  color: var(--kz-bg);
+}
+
+.secondary,
+.secondary:hover {
+  border: 1px solid var(--kz-line);
+  background: var(--kz-card);
+  color: var(--kz-ink);
+}
+
+.secondary:hover {
+  border-color: var(--kz-mut);
+}

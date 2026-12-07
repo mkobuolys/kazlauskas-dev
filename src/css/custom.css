@@ -1,30 +1,467 @@
-/**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
- */
-
-/* You can override the default Infima variables here. */
 :root {
-  --ifm-color-primary: #0071bc;
-  --ifm-color-primary-dark: #0066a9;
-  --ifm-color-primary-darker: #0060a0;
-  --ifm-color-primary-darkest: #004f84;
-  --ifm-color-primary-light: #007ccf;
-  --ifm-color-primary-lighter: #0082d8;
-  --ifm-color-primary-lightest: #0093f4;
-  --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --kz-bg: #f4f4f7;
+  --kz-ink: #0b0b12;
+  --kz-mut: #55566a;
+  --kz-card: #ffffff;
+  --kz-soft: #e9e9f0;
+  --kz-line: #dcdce6;
+  --kz-hi: #5b47e0;
+  --kz-acc: #c6f432;
+  --kz-onacc: #0b0b12;
+  --kz-navy: #0b0b12;
+  --kz-blue: #e6e2ff;
+  --kz-hl: #c6f432;
+  --kz-tip: #f1fbd5;
+  --kz-tipink: #2f3a0b;
+  --kz-info: #ece9ff;
+  --kz-infoink: #2b2170;
+  --kz-warn: #fff3d6;
+  --kz-warnink: #4a3300;
+  --kz-danger: #ffe6e1;
+  --kz-dangerink: #5c1608;
+  --kz-code: #0f0f1a;
+  --kz-glass: rgba(255, 255, 255, 0.72);
+  --kz-glow: 0 0 0 transparent;
+  --kz-shadow: 0 10px 30px rgba(11, 11, 18, 0.1);
+  --kz-shadow-hover: 0 18px 40px rgba(11, 11, 18, 0.14);
+  --kz-display: "Unbounded", "Inter", system-ui, sans-serif;
+  --kz-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --kz-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ifm-background-color: var(--kz-bg);
+  --ifm-background-surface-color: var(--kz-card);
+  --ifm-font-color-base: var(--kz-ink);
+  --ifm-color-content: var(--kz-ink);
+  --ifm-color-content-secondary: var(--kz-mut);
+  --ifm-heading-color: var(--kz-ink);
+  --ifm-font-family-base: var(--kz-sans);
+  --ifm-heading-font-family: var(--kz-display);
+  --ifm-font-family-monospace: var(--kz-mono);
+  --ifm-heading-font-weight: 700;
+  --ifm-font-size-base: 106.25%;
+  --ifm-line-height-base: 1.6;
+  --ifm-color-primary: #5b47e0;
+  --ifm-color-primary-dark: #4a35d6;
+  --ifm-color-primary-darker: #4330cc;
+  --ifm-color-primary-darkest: #3727a8;
+  --ifm-color-primary-light: #6e5de4;
+  --ifm-color-primary-lighter: #7869e6;
+  --ifm-color-primary-lightest: #9488ec;
+  --ifm-link-color: var(--kz-hi);
+  --ifm-link-hover-color: var(--kz-hi);
+  --ifm-hr-border-color: var(--kz-line);
+  --ifm-toc-border-color: var(--kz-line);
+  --ifm-color-emphasis-300: var(--kz-line);
+  --ifm-code-background: var(--kz-soft);
+  --ifm-code-font-size: 86%;
+  --ifm-code-border-radius: 6px;
+  --ifm-global-radius: 8px;
+  --ifm-navbar-height: 78px;
+  --ifm-pre-background: var(--kz-code);
+  --ifm-table-border-color: var(--kz-line);
+  --ifm-table-stripe-background: transparent;
+  --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.08);
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
-[data-theme='dark'] {
-  --ifm-color-primary: #5ea4f5;
-  --ifm-color-primary-dark: #3e92f3;
-  --ifm-color-primary-darker: #2e89f2;
-  --ifm-color-primary-darkest: #0e6fdf;
-  --ifm-color-primary-light: #7eb6f7;
-  --ifm-color-primary-lighter: #8ebff8;
-  --ifm-color-primary-lightest: #bedafb;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+[data-theme="dark"] {
+  --kz-bg: #0b0b12;
+  --kz-ink: #f2f2f5;
+  --kz-mut: #9c9db3;
+  --kz-card: #15151f;
+  --kz-soft: #1c1c29;
+  --kz-line: #272738;
+  --kz-hi: #c6f432;
+  --kz-navy: #1c1c2b;
+  --kz-blue: #221d45;
+  --kz-hl: #5b47e0;
+  --kz-tip: #1e2410;
+  --kz-tipink: #e4f5b5;
+  --kz-info: #1c1838;
+  --kz-infoink: #d5cfff;
+  --kz-warn: #2a2310;
+  --kz-warnink: #f6e2b0;
+  --kz-danger: #2a1512;
+  --kz-dangerink: #ffc9bd;
+  --kz-code: #06060c;
+  --kz-glass: rgba(21, 21, 31, 0.72);
+  --kz-glow: 0 0 22px rgba(198, 244, 50, 0.45);
+  --kz-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --kz-shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.45);
+
+  --ifm-color-primary: #c6f432;
+  --ifm-color-primary-dark: #bdf01a;
+  --ifm-color-primary-darker: #b4e60f;
+  --ifm-color-primary-darkest: #94bd0c;
+  --ifm-color-primary-light: #cff655;
+  --ifm-color-primary-lighter: #d4f766;
+  --ifm-color-primary-lightest: #e1f991;
+}
+
+html {
+  background: var(--kz-bg);
+  scroll-padding-top: calc(var(--ifm-navbar-height) + 12px);
+}
+
+body {
+  background: var(--kz-bg);
+  color: var(--kz-ink);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s, color 0.4s;
+}
+
+::selection {
+  background: var(--kz-acc);
+  color: var(--kz-onacc);
+}
+
+:focus-visible {
+  outline: 2px solid var(--kz-hi);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: -0.02em;
+}
+
+.kz-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.kz-display {
+  font-family: var(--kz-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0;
+}
+
+.kz-eyebrow {
+  font-family: var(--kz-display);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--kz-hi);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.kz-mono-label {
+  font-family: var(--kz-mono);
+  font-size: 13px;
+  color: var(--kz-mut);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.kz-card {
+  background: var(--kz-card);
+  border: 1px solid var(--kz-line);
+  border-radius: 20px;
+}
+
+.kz-lift {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.kz-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--kz-shadow-hover);
+}
+
+.kz-plain-link,
+.kz-plain-link:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.kz-underline-link {
+  display: inline-block;
+  font-weight: 600;
+  color: var(--kz-ink);
+  border-bottom: 2px solid var(--kz-acc);
+  padding-bottom: 2px;
+  text-decoration: none;
+}
+
+.kz-underline-link:hover {
+  color: var(--kz-hi);
+  text-decoration: none;
+}
+
+.kz-pill-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
+  border: 1px solid var(--kz-line);
+  background: var(--kz-card);
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--kz-ink);
+  text-decoration: none;
+}
+
+.kz-pill-link:hover {
+  color: var(--kz-hi);
+  text-decoration: none;
+}
+
+.kz-tag {
+  display: inline-block;
+  background: var(--kz-soft);
+  border-radius: 6px;
+  padding: 2px 10px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--kz-ink);
+  text-decoration: none;
+  line-height: 1.6;
+}
+
+a.kz-tag:hover {
+  color: var(--kz-hi);
+  text-decoration: none;
+}
+
+.kz-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+
+.markdown {
+  --ifm-h1-font-size: clamp(2rem, 4vw, 2.75rem);
+  --ifm-h2-font-size: clamp(1.6rem, 3vw, 2.1rem);
+  --ifm-h3-font-size: 1.35rem;
+  --ifm-h4-font-size: 1.1rem;
+  font-size: clamp(17px, 1.3vw, 18.5px);
+  line-height: 1.75;
+}
+
+.markdown h2 {
+  line-height: 1.12;
+  margin: 2.6rem 0 0.9rem;
+}
+
+.markdown h3 {
+  line-height: 1.25;
+  margin: 2rem 0 0.75rem;
+}
+
+.markdown h4 {
+  font-family: var(--kz-sans);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.markdown a {
+  color: var(--kz-hi);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.markdown a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.markdown img {
+  border-radius: 14px;
+  border: 1px solid var(--kz-line);
+  display: block;
+  margin: 0 auto;
+}
+
+.markdown blockquote {
+  border-left: 3px solid var(--kz-acc);
+  color: var(--kz-mut);
+  padding: 0.25rem 1rem;
+}
+
+.markdown table {
+  display: block;
+  overflow-x: auto;
+}
+
+.markdown hr {
+  border-color: var(--kz-line);
+  margin: 2.5rem 0;
+}
+
+:not(pre) > code {
+  border: 0;
+  padding: 2px 6px;
+  color: var(--kz-ink);
+  vertical-align: baseline;
+}
+
+
+.theme-code-block {
+  --ifm-pre-background: var(--kz-code);
+  border-radius: 8px !important;
+  border: 1px solid var(--kz-line);
+  box-shadow: none !important;
+  overflow: hidden;
+}
+
+.theme-code-block pre {
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+.theme-code-block [class*="codeBlockTitle"] {
+  background: var(--kz-code);
+  color: #9aa39c;
+  font-family: var(--kz-mono);
+  font-size: 13px;
+  font-weight: 400;
+  border-bottom: 1px solid #262a33 !important;
+  padding: 10px 18px;
+}
+
+.theme-code-block button[class*="copyButton"],
+.theme-code-block button[class*="wordWrapButton"] {
+  color: #e6e9e3;
+  border-color: #3a3e47;
+  background: transparent;
+}
+
+.theme-code-block button {
+  --ifm-button-background-color: transparent;
+}
+
+.theme-code-block a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+
+.theme-admonition.alert {
+  border: 0;
+  border-radius: 8px;
+  box-shadow: none;
+  padding: 18px 22px;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.theme-admonition.alert a {
+  color: inherit;
+}
+
+.theme-admonition.alert code {
+  background: rgba(127, 127, 160, 0.18);
+}
+
+.alert--success.theme-admonition {
+  --ifm-alert-background-color: var(--kz-tip);
+  --ifm-alert-foreground-color: var(--kz-tipink);
+  --ifm-alert-border-color: transparent;
+}
+
+.alert--info.theme-admonition {
+  --ifm-alert-background-color: var(--kz-info);
+  --ifm-alert-foreground-color: var(--kz-infoink);
+  --ifm-alert-border-color: transparent;
+}
+
+.alert--secondary.theme-admonition {
+  --ifm-alert-background-color: var(--kz-soft);
+  --ifm-alert-foreground-color: var(--kz-ink);
+  --ifm-alert-border-color: transparent;
+}
+
+.alert--warning.theme-admonition {
+  --ifm-alert-background-color: var(--kz-warn);
+  --ifm-alert-foreground-color: var(--kz-warnink);
+  --ifm-alert-border-color: transparent;
+}
+
+.alert--danger.theme-admonition {
+  --ifm-alert-background-color: var(--kz-danger);
+  --ifm-alert-foreground-color: var(--kz-dangerink);
+  --ifm-alert-border-color: transparent;
+}
+
+.theme-admonition [class*="admonitionHeading"] {
+  font-family: var(--kz-sans);
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.theme-admonition svg {
+  fill: currentColor;
+}
+
+
+.table-of-contents {
+  border-left: 2px solid var(--kz-line);
+  font-size: 15px;
+  padding: 0;
+}
+
+.table-of-contents ul {
+  padding-left: 12px;
+}
+
+.table-of-contents__link {
+  display: block;
+  color: var(--kz-mut);
+  padding: 5px 0 5px 16px;
+  margin-left: -2px;
+  border-left: 2px solid transparent;
+  line-height: 1.4;
+}
+
+.table-of-contents ul .table-of-contents__link {
+  padding-left: 16px;
+  font-size: 14px;
+}
+
+.table-of-contents__link:hover {
+  color: var(--kz-ink);
+  text-decoration: none;
+}
+
+.table-of-contents__link--active {
+  color: var(--kz-ink);
+  font-weight: 600;
+  border-left-color: var(--kz-acc);
+}
+
+.table-of-contents li {
+  margin: 0;
+}
+
+
+.main-wrapper {
+  background: var(--kz-bg);
+}
+
+.pagination-nav__link {
+  border-radius: 20px;
+  border-color: var(--kz-line);
+  background: var(--kz-card);
+}
+
+.kz-signoff {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--kz-line);
+  font-family: var(--kz-mono);
+  font-size: 15px;
+  color: var(--kz-mut);
 }

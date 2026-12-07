@@ -1,0 +1,40 @@
+.footer {
+  border-top: 1px solid var(--kz-line);
+  background: var(--kz-bg);
+}
+
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--kz-mut);
+}
+
+.inner a {
+  color: var(--kz-mut);
+  text-decoration: none;
+}
+
+.inner a:hover {
+  color: var(--kz-hi);
+  text-decoration: none;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.magic {
+  font-family: var(--kz-mono);
+}

@@ -1,6 +1,5 @@
 import { useBlogPost } from "@docusaurus/plugin-content-blog/client";
 import type { WrapperProps } from "@docusaurus/types";
-import { SubscriptionForm } from "@site/src/components/SubscriptionForm";
 import Content from "@theme-original/BlogPostItem/Content";
 import type ContentType from "@theme/BlogPostItem/Content";
 import type { ReactNode } from "react";
@@ -13,13 +12,7 @@ export default function ContentWrapper(props: Props): ReactNode {
   return (
     <>
       <Content {...props} />
-      {isBlogPostPage && (
-        <>
-          <hr />
-          <p>Save trees. Stay SOLID. Thanks for reading.</p>
-          <SubscriptionForm />
-        </>
-      )}
+      {isBlogPostPage && <p className="kz-signoff">Save trees. Stay SOLID. Thanks for reading.</p>}
     </>
   );
 }
