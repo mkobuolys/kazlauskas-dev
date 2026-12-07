@@ -1,0 +1,187 @@
+.head {
+  padding-top: 64px;
+  padding-bottom: 8px;
+}
+
+.eyebrow {
+  font-family: var(--kz-display);
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--kz-mut);
+}
+
+.eyebrow a {
+  color: var(--kz-hi);
+}
+
+.title {
+  font-family: var(--kz-display);
+  font-weight: 700;
+  font-size: clamp(32px, 5vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 14px 0 0;
+}
+
+.dek {
+  font-size: clamp(17px, 1.8vw, 20px);
+  color: var(--kz-mut);
+  margin: 16px 0 0;
+  max-width: 620px;
+}
+
+.body {
+  padding-top: 40px;
+  padding-bottom: 96px;
+}
+
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--kz-line);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid var(--kz-line);
+  background: var(--kz-card);
+  color: var(--kz-ink);
+}
+
+.chip:hover {
+  color: var(--kz-ink);
+  text-decoration: none;
+  border-color: var(--kz-mut);
+}
+
+.chipCount {
+  font-family: var(--kz-mono);
+  font-size: 12px;
+  color: var(--kz-mut);
+}
+
+.topics {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 16px;
+}
+
+.topic {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 20px 22px;
+  border-radius: 20px;
+  border: 1px solid var(--kz-line);
+  background: var(--kz-card);
+  color: var(--kz-ink);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.topic:hover {
+  color: var(--kz-ink);
+  text-decoration: none;
+  transform: translateY(-4px);
+  box-shadow: var(--kz-shadow-hover);
+}
+
+.topicName {
+  font-family: var(--kz-display);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.015em;
+}
+
+.topicDesc {
+  font-size: 14px;
+  color: var(--kz-mut);
+  line-height: 1.5;
+}
+
+.topicCount {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--kz-mono);
+  font-size: 12px;
+  color: var(--kz-hi);
+}
+
+.year {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 8px 32px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--kz-line);
+  scroll-margin-top: 100px;
+}
+
+.yearTitle {
+  scroll-margin-top: 100px;
+  font-family: var(--kz-display);
+  font-weight: 700;
+  font-size: 32px;
+  letter-spacing: -0.02em;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.yearCount {
+  font-size: 14px;
+  color: var(--kz-mut);
+}
+
+.posts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.post {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  padding: 10px 0;
+  color: var(--kz-ink);
+}
+
+.post:hover {
+  color: var(--kz-hi);
+  text-decoration: none;
+}
+
+.postDate {
+  flex: none;
+  width: 64px;
+  font-family: var(--kz-mono);
+  font-size: 13px;
+  color: var(--kz-mut);
+}
+
+.postTitle {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+@media (max-width: 760px) {
+  .year {
+    grid-template-columns: 1fr;
+  }
+}

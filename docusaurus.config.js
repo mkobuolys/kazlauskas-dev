@@ -1,13 +1,60 @@
 // @ts-check
 // Note: type annotations allow type checking and IDEs autocompletion
 
-const { themes } = require("prism-react-renderer");
+const codeTheme = {
+  plain: { color: "#E6E9E3", backgroundColor: "var(--kz-code)" },
+  styles: [
+    {
+      types: ["comment", "prolog", "doctype", "cdata"],
+      style: { color: "#7D7F96", fontStyle: "italic" },
+    },
+    {
+      types: ["keyword", "builtin", "important", "atrule", "selector"],
+      style: { color: "#FF8FA3" },
+    },
+    {
+      types: ["string", "char", "attr-value", "regex", "inserted", "url"],
+      style: { color: "#9BE39B" },
+    },
+    { types: ["function", "class-name"], style: { color: "#8BD5FF" } },
+    {
+      types: ["number", "boolean", "constant", "symbol"],
+      style: { color: "#FFB86B" },
+    },
+    { types: ["operator", "punctuation"], style: { color: "#B9BACB" } },
+    {
+      types: ["variable", "parameter", "property", "tag", "attr-name"],
+      style: { color: "#C6F432" },
+    },
+    { types: ["deleted"], style: { color: "#FF6B4A" } },
+    { types: ["annotation", "decorator"], style: { color: "#C8B6FF" } },
+  ],
+};
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: "Mangirdas Kazlauskas, Expert Flutter Developer",
   tagline: "My personal blog about Flutter, Dart, and tech in general.",
   headTags: [
+    {
+      tagName: "link",
+      attributes: { rel: "preconnect", href: "https://fonts.googleapis.com" },
+    },
+    {
+      tagName: "link",
+      attributes: {
+        rel: "preconnect",
+        href: "https://fonts.gstatic.com",
+        crossorigin: "anonymous",
+      },
+    },
+    {
+      tagName: "link",
+      attributes: {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@500;600;700&display=swap",
+      },
+    },
     {
       tagName: "meta",
       attributes: {
@@ -44,7 +91,7 @@ const config = {
             name: "Mangirdas Kazlauskas",
             alternateName: "mkobuolys",
             url: "https://kazlauskas.dev/",
-            image: "https://kazlauskas.dev/img/mkobuolys.png",
+            image: "https://kazlauskas.dev/img/mk_avatar.png",
             jobTitle: "Mobile Tech Lead",
             worksFor: { "@type": "Organization", name: "Billo" },
             description:
@@ -88,6 +135,7 @@ const config = {
   onBrokenLinks: "throw",
   onDuplicateRoutes: "throw",
   favicon: "img/favicon.ico",
+  customFields: { buildYear: new Date().getFullYear() },
   i18n: {
     defaultLocale: "en",
     locales: ["en"],
@@ -98,6 +146,8 @@ const config = {
       onBrokenMarkdownLinks: "throw",
     },
   },
+
+  plugins: [require.resolve("./plugins/posts-data")],
 
   presets: [
     [
@@ -145,109 +195,13 @@ const config = {
       colorMode: {
         respectPrefersColorScheme: true,
       },
-      image: "img/mkobuolys.png",
+      image: "img/mk_avatar.png",
       navbar: {
         title: "kazlauskas.dev",
-        logo: {
-          alt: "mkobuolys logo",
-          src: "img/mkobuolys.png",
-        },
-        items: [
-          {
-            label: "Blog",
-            to: "blog",
-          },
-          {
-            label: "Presentations",
-            to: "presentations",
-          },
-          {
-            label: "Subscribe 🙏",
-            to: "https://pages.kazlauskas.dev/subscribe",
-          },
-          {
-            label: "LinkedIn",
-            position: "right",
-            to: "https://www.linkedin.com/in/mangirdas-kazlauskas",
-          },
-          {
-            label: "GitHub",
-            position: "right",
-            to: "https://github.com/mkobuolys",
-          },
-          {
-            label: "X (Twitter)",
-            position: "right",
-            to: "https://x.com/mkobuolys",
-          },
-        ],
-      },
-      footer: {
-        style: "dark",
-        links: [
-          {
-            title: "kazlauskas.dev",
-            items: [
-              {
-                label: "Blog",
-                to: "blog",
-              },
-              {
-                label: "Subscribe 🙏",
-                to: "https://pages.kazlauskas.dev/subscribe",
-              },
-            ],
-          },
-          {
-            title: "Social",
-            items: [
-              {
-                label: "LinkedIn",
-                href: "https://linkedin.com/in/mangirdas-kazlauskas",
-              },
-
-              {
-                label: "X (Twitter)",
-                href: "https://x.com/mkobuolys",
-              },
-              {
-                label: "YouTube",
-                href: "https://youtube.com/@mkobuolys",
-              },
-              {
-                label: "Sessionize",
-                href: "https://sessionize.com/mangirdas-kazlauskas",
-              },
-            ],
-          },
-          {
-            title: "Tech",
-            items: [
-              {
-                label: "GitHub",
-                href: "https://github.com/mkobuolys",
-              },
-              {
-                label: "Sessionize",
-                href: "https://sessionize.com/mangirdas-kazlauskas",
-              },
-              {
-                label: "Stack Overflow",
-                href: "https://stackoverflow.com/users/15427566/mkobuolys",
-              },
-            ],
-          },
-        ],
-        copyright: `© ${new Date().getFullYear()} Mangirdas Kazlauskas. Built with Docusaurus & black magic.`,
-        logo: {
-          alt: "mkobuolys logo",
-          src: "img/mkobuolys.png",
-          height: 50,
-        },
       },
       prism: {
-        theme: themes.vsLight,
-        darkTheme: themes.vsDark,
+        theme: codeTheme,
+        darkTheme: codeTheme,
         additionalLanguages: ["bash", "dart", "diff", "json"],
       },
       metadata: [],
