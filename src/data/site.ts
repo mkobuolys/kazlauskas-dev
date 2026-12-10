@@ -25,15 +25,12 @@ export const FOOTER_LINKS = [
   },
 ];
 
-export type SectionKey = "about" | "talks" | "writing" | "code" | "contact";
+export const SECTION_KEYS = ["about", "talks", "writing", "code", "contact"] as const;
 
-export const SECTIONS: { key: SectionKey; label: string; to: string }[] = [
-  { key: "about", label: "About", to: "/#about" },
-  { key: "talks", label: "Talks", to: "/presentations/" },
-  { key: "writing", label: "Writing", to: "/blog/" },
-  { key: "code", label: "Code", to: "/#code" },
-  { key: "contact", label: "Contact", to: "/#contact" },
+export const NAV_LINKS = [
+  { label: "Blog", to: "/blog/", match: "/blog" },
+  { label: "Talks", to: "/presentations/", match: "/presentations" },
+  { label: "Contact", to: "/#contact", section: SECTION_KEYS.indexOf("contact") },
 ];
 
 export const JUMP_EVENT = "kz:jump";
-export const ACTIVE_EVENT = "kz:active";

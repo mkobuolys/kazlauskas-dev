@@ -2,14 +2,9 @@ import Link from "@docusaurus/Link";
 import { useLocation } from "@docusaurus/router";
 import { useColorMode } from "@docusaurus/theme-common";
 import clsx from "clsx";
-import { type MouseEvent, type ReactNode, useEffect, useState } from "react";
+import type { MouseEvent, ReactNode } from "react";
 
-import {
-  ACTIVE_EVENT,
-  JUMP_EVENT,
-  SECTIONS,
-  type SectionKey,
-} from "@site/src/data/site";
+import { JUMP_EVENT, NAV_LINKS } from "@site/src/data/site";
 
 import styles from "./styles.module.css";
 
@@ -30,31 +25,15 @@ function MoonIcon() {
   );
 }
 
-function routeSection(pathname: string): SectionKey | null {
-  if (pathname.startsWith("/blog")) return "writing";
-  if (pathname.startsWith("/presentations")) return "talks";
-  return null;
-}
-
 export default function Navbar(): ReactNode {
   const { pathname } = useLocation();
   const isHome = pathname === "/";
   const { colorMode, setColorMode } = useColorMode();
   const dark = colorMode === "dark";
-  const [homeActive, setHomeActive] = useState(-1);
 
-  useEffect(() => {
-    if (!isHome) return undefined;
-    const onActive = (e: Event) => setHomeActive((e as CustomEvent<number>).detail);
-    window.addEventListener(ACTIVE_EVENT, onActive);
-    return () => window.removeEventListener(ACTIVE_EVENT, onActive);
-  }, [isHome]);
-
-  const active = isHome ? homeActive : SECTIONS.findIndex((s) => s.key === routeSection(pathname));
-
-  const onHomeJump = (index: number, key: SectionKey) => (e: MouseEvent) => {
+  const onHomeJump = (index: number, hash: string) => (e: MouseEvent) => {
     e.preventDefault();
-    window.history.replaceState(null, "", `#${key}`);
+    window.history.replaceState(null, "", hash);
     window.dispatchEvent(new CustomEvent(JUMP_EVENT, { detail: index }));
   };
 
@@ -74,29 +53,22 @@ export default function Navbar(): ReactNode {
           <span className={clsx(styles.full, styles.tld)}>.dev</span>
         </Link>
         <div className={styles.right}>
-          <ul className={clsx(styles.items, isHome && styles.dim)}>
-            {SECTIONS.map((s, i) => (
-              <li key={s.key}>
-                {isHome ? (
-                  <a
-                    href={`#${s.key}`}
-                    onClick={onHomeJump(i, s.key)}
-                    className={clsx(styles.item, active === i && styles.itemActive)}
-                    aria-current={active === i ? "true" : undefined}
-                  >
-                    {s.label}
-                  </a>
-                ) : (
+          <ul className={styles.items}>
+            {NAV_LINKS.map((l) => {
+              const active = l.match !== undefined && pathname.startsWith(l.match);
+              return (
+                <li key={l.label}>
                   <Link
-                    to={s.to}
-                    className={clsx(styles.item, active === i && styles.itemActive)}
-                    aria-current={active === i ? "page" : undefined}
+                    to={l.to}
+                    onClick={isHome && l.section !== undefined ? onHomeJump(l.section, l.to.slice(1)) : undefined}
+                    className={clsx(styles.item, active && styles.itemActive)}
+                    aria-current={active ? "page" : undefined}
                   >
-                    {s.label}
+                    {l.label}
                   </Link>
-                )}
-              </li>
-            ))}
+                </li>
+              );
+            })}
           </ul>
           <button
             type="button"

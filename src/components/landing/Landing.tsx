@@ -12,11 +12,10 @@ import {
 } from "react";
 
 import {
-  ACTIVE_EVENT,
   EMAIL,
   GITHUB,
   JUMP_EVENT,
-  SECTIONS,
+  SECTION_KEYS,
   SOCIAL_LINKS,
 } from "@site/src/data/site";
 
@@ -26,12 +25,15 @@ import patternsThumb from "../../pages/img/project-thumbnails/design-patterns-th
 import deckThumb from "../../pages/img/project-thumbnails/flutter-deck-thumb.png";
 
 import { HILLS, SKY, TUFTS, WORLD } from "./art";
+import { type Snapper, createSnapper } from "./snap";
 
 import "./landing.css";
 
 const S = [1, 3, 5, 7, 9];
 const FLY = [0.9, 0.9, 0.85, 0.75, 0.6];
 const U = 11.2;
+const REST = [0, 1.1, 2.5, 4.5, 6.5, 8.5, U];
+const STEP = 0.5;
 const METERS = [0, 120, 200, 250, 271, 280];
 const LIES = [
   "next to the rubber duck",
@@ -114,6 +116,9 @@ const PROJECTS = [
 
 type Mode = "scroll" | "static";
 
+const trackHeight = (H: number) => Math.round(U * H * STEP + H);
+const snapTop = (u: number, H: number) => Math.round((u / U) * (trackHeight(H) - H));
+
 const cl = (x: number) => Math.max(0, Math.min(1, x));
 const ez = (t: number) => t * t * (3 - 2 * t);
 
@@ -129,12 +134,12 @@ const bez = (P: Pt[], t: number): Pt => {
   ) as Pt;
 };
 
-function frame(u: number, W: number, H: number, isStatic: boolean) {
+function frame(u: number, W: number, H: number, isStatic: boolean, heroH: number) {
   const R = (a: number, b: number) => ez(cl((u - a) / (b - a)));
   const io = (a: number, b: number, c: number, d: number) =>
     R(a, b) * (1 - R(c, d));
   const wide = W >= 1100;
-  const stripTop = wide ? H * 0.53 : H * 0.58;
+  const stripTop = wide ? H * 0.53 : H * 0.6;
   const stripH = H - stripTop;
   const g = wide ? 44 : 34;
   const gY = stripH - g;
@@ -271,6 +276,12 @@ function frame(u: number, W: number, H: number, isStatic: boolean) {
   const contactIn = R(holed + 0.3, holed + 0.6);
   const half = wide ? 150 : 138;
   const heroOut = R(0.45, 0.8);
+  const heroTop = wide ? Math.max(104, H * 0.13) : 84;
+  const drop = Math.max(0, heroTop + heroH + 16 - (H - g - 180)) * (1 - heroOut);
+  const cardTop = Math.max(104, H * 0.13);
+  const tagTop = gY - (wide ? 150 : 156);
+  const hudRoom = wide || H >= 740;
+  const hudTop = wide ? stripTop + 12 : stripTop + tagTop - 46;
 
   const panel = (k: number) => {
     const l = u - S[k];
@@ -286,8 +297,8 @@ function frame(u: number, W: number, H: number, isStatic: boolean) {
       : {
           left: 12,
           right: 12,
-          top: 74,
-          maxHeight: stripTop - 84,
+          top: 84,
+          maxHeight: stripTop + tagTop - 96 - (hudRoom ? 46 : 0),
           overflowY: "auto",
           transform: `translateY(${(1 - inT) * 20}px)`,
         };
@@ -312,7 +323,7 @@ function frame(u: number, W: number, H: number, isStatic: boolean) {
       ...t,
       style: {
         left: Math.max(cam + half, Math.min(cam + W - half, t.x)),
-        top: gY - (wide ? 150 : 118),
+        top: tagTop,
         transform: `translate(-50%, ${(1 - t.ta) * 10}px)`,
         opacity: t.ta,
       } as CSSProperties,
@@ -321,11 +332,13 @@ function frame(u: number, W: number, H: number, isStatic: boolean) {
     trS,
     stripH,
     Wc,
-    active:
-      u >= S[4] ? 4 : u >= S[3] ? 3 : u >= S[2] ? 2 : u >= S[1] ? 1 : u >= S[0] ? 0 : -1,
     hit: u >= holed && u < holed + 0.4,
     wrap: { height: H } as CSSProperties,
-    strip: { top: stripTop, height: stripH } as CSSProperties,
+    strip: {
+      top: stripTop,
+      height: stripH,
+      transform: drop > 0 ? `translateY(${drop}px)` : undefined,
+    } as CSSProperties,
     sky: { width: W * 1.6, transform: `translateX(${-cam * 0.15}px)` } as CSSProperties,
     hills: {
       bottom: g - 2,
@@ -338,24 +351,21 @@ function frame(u: number, W: number, H: number, isStatic: boolean) {
     tufts: { bottom: g - 12, width: Wc } as CSSProperties,
     hero: {
       ...(wide
-        ? { left: "6%", top: Math.max(96, H * 0.13), width: "48%" }
-        : { left: 20, right: 20, top: 84 }),
+        ? { left: "6%", top: heroTop, width: "48%" }
+        : { left: 20, right: 20, top: heroTop }),
       transform: `translateY(${-30 * heroOut}px)`,
       opacity: 1 - heroOut,
     } as CSSProperties,
     card: (wide
       ? {
           right: "8%",
-          top: 84,
+          top: cardTop,
           transformOrigin: "100% 0",
-          transform: `scale(${Math.min(0.72, (stripTop - 96) / 470)}) translateY(${-30 * heroOut}px) rotate(3deg)`,
+          transform: `scale(${Math.min(0.72, (H - g - 190 - cardTop) / 480)}) translateY(${-30 * heroOut}px) rotate(3deg)`,
           opacity: 1 - heroOut,
         }
       : { display: "none" }) as CSSProperties,
-    hint: {
-      top: stripTop - 74,
-      opacity: isStatic ? 0 : 1 - R(0.05, 0.3),
-    } as CSSProperties,
+    hint: { opacity: isStatic ? 0 : 1 - R(0.05, 0.3) } as CSSProperties,
     capTee: {
       top: wide ? 130 : 100,
       width: Math.min(760, W - 40),
@@ -376,14 +386,14 @@ function frame(u: number, W: number, H: number, isStatic: boolean) {
             width: Math.min(820, W - 48),
             transform: `translate(-50%, ${(1 - contactIn) * 24}px)`,
           }
-        : { left: 20, right: 20, top: 80, transform: `translateY(${(1 - contactIn) * 20}px)` }),
+        : { left: 20, right: 20, top: 92, transform: `translateY(${(1 - contactIn) * 20}px)` }),
       opacity: contactIn,
       pointerEvents: contactIn > 0.5 ? "auto" : "none",
     } as CSSProperties,
     hud: {
       left: wide ? 24 : 12,
-      top: stripTop + 12,
-      opacity: R(0.9, 1.1) * (1 - contactIn),
+      top: hudTop,
+      opacity: hudRoom ? R(0.9, 1.1) * (1 - contactIn) : 0,
     } as CSSProperties,
     bar: { width: `${(u / U) * 100}%`, opacity: isStatic ? 0 : 1 } as CSSProperties,
   };
@@ -498,11 +508,27 @@ const HeroBody = memo(function HeroBody() {
         </span>
       </h1>
       <p className="kzl-gloss">// "labas" [LAH-bus]: Lithuanian for "hi"</p>
-      <p className="kzl-intro hide-m">
+      <p className="kzl-intro">
         I'm a mobile tech lead at Billo and a Google Developer Expert for
         Flutter &amp; Dart. When I'm not shipping apps, I'm probably out on a
         disc golf course. Grab a disc.
       </p>
+      <div className="kzl-pc">
+        <img src="/img/mk_avatar.png" alt="" className="kzl-pc-img" />
+        <div className="kzl-pc-body">
+          <div className="kzl-pc-top">
+            <span>PLAYER CARD · KAUNAS, LT</span>
+            <span className="kzl-player-gde">GDE</span>
+          </div>
+          <div className="kzl-pc-name">Mangirdas Kazlauskas</div>
+          <div className="kzl-pc-role">Mobile Tech Lead @ Billo</div>
+          <div className="kzl-pc-stats">
+            <span><b>50+</b> talks</span>
+            <span><b>{ARTICLE_COUNT}</b> articles</span>
+            <span><b>3k+</b> stars</span>
+          </div>
+        </div>
+      </div>
     </>
   );
 });
@@ -561,7 +587,7 @@ const TalksBody = memo(function TalksBody() {
           50+ public talks at conferences and meetups, including Fluttercon,
           Appdevcon and Build Stuff.
         </p>
-        <Link to="/presentations/" className="kzl-more hide-m">
+        <Link to="/presentations/" className="kzl-more">
           All talks &amp; slides →
         </Link>
       </div>
@@ -701,28 +727,29 @@ function Story({
   isStatic,
   label,
   onPanelFocus,
+  heroRef,
 }: {
   f: Frame;
   isStatic: boolean;
   label: string;
   onPanelFocus: (i: number) => void;
+  heroRef?: (el: HTMLDivElement | null) => void;
 }) {
   const pid = (key: string) => (isStatic ? undefined : key);
   return (
     <>
-      <div className="kzl-cap kzl-hero" {...visibility(isStatic, f.hero)}>
+      <div ref={heroRef} className="kzl-cap kzl-hero" {...visibility(isStatic, f.hero)}>
         <HeroBody />
+        <div className="kzl-hint" style={f.hint} aria-hidden="true">
+          <span className="kzl-mouse">
+            <span className="kzl-wheel" />
+          </span>
+          <span>Scroll to tee off</span>
+        </div>
       </div>
 
       <div className="kzl-cap kzl-card" {...visibility(isStatic, f.card)}>
         <PlayerCard />
-      </div>
-
-      <div className="kzl-cap kzl-hint" style={f.hint} aria-hidden="true">
-        <span>Scroll to tee off</span>
-        <span className="kzl-mouse bob">
-          <span />
-        </span>
       </div>
 
       <div className="kzl-cap kzl-captee" style={f.capTee} aria-hidden="true">
@@ -796,12 +823,22 @@ function Story({
 
 export default function Landing(): ReactNode {
   const brokenLinks = useBrokenLinks();
-  SECTIONS.forEach((s) => brokenLinks.collectAnchor(s.key));
+  SECTION_KEYS.forEach((key) => brokenLinks.collectAnchor(key));
   const track = useRef<HTMLElement>(null);
   const [mode, setMode] = useState<Mode>("scroll");
   const [size, setSize] = useState({ W: 1440, H: 820 });
   const [u, setU] = useState(0);
   const [ready, setReady] = useState(false);
+  const [heroH, setHeroH] = useState(0);
+  const heroObserver = useRef<ResizeObserver | null>(null);
+  const heroRef = useCallback((el: HTMLDivElement | null) => {
+    heroObserver.current?.disconnect();
+    heroObserver.current = null;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setHeroH(Math.round(el.offsetHeight)));
+    ro.observe(el);
+    heroObserver.current = ro;
+  }, []);
   const state = useRef({ mode, H: size.H });
   state.current = { mode, H: size.H };
 
@@ -826,17 +863,26 @@ export default function Landing(): ReactNode {
     setU((prev) => (Math.abs(next - prev) > 0.003 ? next : prev));
   }, []);
 
-  const jump = useCallback((i: number, behavior: ScrollBehavior = "smooth") => {
+  const snapper = useRef<Snapper | null>(null);
+
+  const snaps = useCallback(() => {
     const el = track.current;
-    if (!el) return;
-    if (state.current.mode === "static") {
-      document.getElementById(`kzf-${i + 1}`)?.scrollIntoView({ behavior, block: "start" });
-      return;
-    }
-    const target = i < 4 ? S[i] + 1.4 : U - 0.15;
-    const r = el.getBoundingClientRect();
-    window.scrollBy({ top: r.top + (target / U) * (r.height - state.current.H), behavior });
+    if (state.current.mode !== "scroll" || !el) return null;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    return REST.map((r) => Math.round(top + snapTop(r, state.current.H)));
   }, []);
+
+  const jump = useCallback(
+    (i: number, behavior: ScrollBehavior = "smooth") => {
+      if (state.current.mode === "static") {
+        document.getElementById(`kzf-${i + 1}`)?.scrollIntoView({ behavior, block: "start" });
+        return;
+      }
+      const target = snaps()?.[i + 2];
+      if (target !== undefined) snapper.current?.animateTo(target, behavior !== "smooth");
+    },
+    [snaps],
+  );
 
   useEffect(() => {
     let raf = 0;
@@ -849,9 +895,10 @@ export default function Landing(): ReactNode {
     };
     const onJump = (e: Event) => jump((e as CustomEvent<number>).detail);
     const fromHash = () => {
-      const i = SECTIONS.findIndex((s) => `#${s.key}` === window.location.hash);
+      const i = SECTION_KEYS.findIndex((key) => `#${key}` === window.location.hash);
       if (i >= 0) setTimeout(() => jump(i, "auto"), 60);
     };
+    snapper.current = createSnapper(snaps);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", measure);
     window.addEventListener(JUMP_EVENT, onJump);
@@ -863,25 +910,25 @@ export default function Landing(): ReactNode {
     fromHash();
     return () => {
       cancelAnimationFrame(raf);
+      snapper.current?.destroy();
+      snapper.current = null;
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", measure);
       window.removeEventListener(JUMP_EVENT, onJump);
       window.removeEventListener("hashchange", fromHash);
       mq.removeEventListener("change", measure);
     };
-  }, [jump, measure, tick]);
+  }, [jump, measure, snaps, tick]);
 
+  const prevSize = useRef<typeof size | null>(null);
   useEffect(() => {
+    if (ready && prevSize.current && prevSize.current !== size) snapper.current?.snapNearest();
+    prevSize.current = ready ? size : null;
     tick();
-  }, [mode, size, tick]);
+  }, [mode, size, ready, tick]);
 
   const isStatic = mode === "static";
-  const live = isStatic ? null : frame(u, size.W, size.H, false);
-  const active = live ? live.active : -1;
-
-  useEffect(() => {
-    window.dispatchEvent(new CustomEvent(ACTIVE_EVENT, { detail: active }));
-  }, [active]);
+  const live = isStatic ? null : frame(u, size.W, size.H, false, heroH);
 
   const liveFrame = useRef(live);
   liveFrame.current = live;
@@ -898,7 +945,7 @@ export default function Landing(): ReactNode {
   const frames = live
     ? [{ f: live, id: "kzf-live", label: "" }]
     : SHOTS.map((q, i) => ({
-        f: frame(q, size.W, size.H, true),
+        f: frame(q, size.W, size.H, true, heroH),
         id: `kzf-${i}`,
         label: `storyboard ${i + 1}/6 · ${SHOT_NAMES[i]}`,
       }));
@@ -911,7 +958,7 @@ export default function Landing(): ReactNode {
       <section
         ref={track}
         className="kzl-track"
-        style={isStatic ? undefined : { height: Math.round(U * size.H * 0.8 + size.H) }}
+        style={isStatic ? undefined : { height: trackHeight(size.H) }}
       >
         {frames.map(({ f, id, label }) => (
           <div
@@ -921,7 +968,13 @@ export default function Landing(): ReactNode {
             style={{ ...f.wrap, ...f.vars }}
           >
             <Course f={f} />
-            <Story f={f} isStatic={isStatic} label={label} onPanelFocus={onPanelFocus} />
+            <Story
+              f={f}
+              isStatic={isStatic}
+              label={label}
+              onPanelFocus={onPanelFocus}
+              heroRef={isStatic ? undefined : heroRef}
+            />
           </div>
         ))}
       </section>
