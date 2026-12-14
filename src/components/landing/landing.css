@@ -148,9 +148,54 @@
 }
 
 .kzl .oiia {
-  animation: kzl-oiia 0.7s linear infinite;
+  animation: kzl-oiia 0.32s linear infinite;
   transform-box: fill-box;
   transform-origin: 50% 50%;
+}
+
+@keyframes kzl-oiia-cat {
+  0%,
+  38% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  44% {
+    opacity: 0;
+    transform: scaleX(0.4);
+  }
+  94% {
+    opacity: 0;
+    transform: scaleX(0.4);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes kzl-oiia-loaf {
+  0%,
+  38% {
+    opacity: 0;
+  }
+  44%,
+  94% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.kzl .oiia-cat {
+  animation: kzl-oiia-cat 2.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.kzl .oiia-loaf {
+  opacity: 0;
+  animation: kzl-oiia-loaf 2.6s ease-in-out infinite;
 }
 
 .kzl .moonx,
@@ -936,6 +981,8 @@
   .kzl .kzl-wheel,
   .kzl .flag,
   .kzl .oiia,
+  .kzl .oiia-cat,
+  .kzl .oiia-loaf,
   .kzl .rays,
   .kzl-hit .chains {
     animation: none;
